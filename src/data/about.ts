@@ -47,9 +47,9 @@ export const founder = {
   name: { en: 'Ismail Ahmed', zh: '韦德', ar: 'اسماعيل أحمد' },
   role: { en: 'Founder', zh: '创始人', ar: 'المؤسس' },
   quote: {
-    en: 'Our mission is to bridge the gap between Chinese businesses and global markets.',
-    zh: '我们的使命是弥合中国企业与全球市场之间的差距。',
-    ar: 'مهمتنا هي bridging the gap between Chinese businesses and global markets.',
+    en: 'Great Chinese companies deserve more than market access — they deserve a brand story that wins customers and real growth abroad.',
+    zh: '优秀的中国企业不只需要进入市场，更需要能打动客户、带来真实增长的品牌故事。',
+    ar: 'الشركات الصينية الرائعة لا تستحق الوصول إلى الأسواق فحسب، بل تستحق قصة علامة تجارية تكسب العملاء وتحقق نموًا حقيقيًا في الخارج.',
   },
   bio: {
     en: 'Ismail Ahmed leads our market entry strategy and has helped numerous Chinese companies successfully establish presence in international markets.',
@@ -67,9 +67,9 @@ export const founderTwo = {
   name: { en: 'Liu Li', zh: '刘丽', ar: 'ليو لي' },
   role: { en: 'Co-founder', zh: '合伙人', ar: 'شريك تأسيس' },
   quote: {
-    en: 'I believe every Chinese company deserves a fair chance to grow internationally.',
-    zh: '我相信每个中国公司都值得公平地发展国际业务。',
-    ar: 'أنا أعتقد أن كل شركة صينية تستحق فرصة عادلة للنمو دولياً.',
+    en: 'When Chinese companies expand overseas, the right marketing and local strategy turn ambition into lasting business.',
+    zh: '当中国企业走向海外，精准的营销与本地化策略能把雄心变成真正可持续的业务增长。',
+    ar: 'عندما تتوسع الشركات الصينية عالميًا، فإن التسويق الصحيح والاستراتيجية المحلية يحوّلان الطموح إلى أعمال مستدامة.',
   },
   bio: {
     en: 'Liu Li brings deep expertise in cross-border regulatory compliance and helps Chinese companies navigate the complexities of international expansion with confidence.',
