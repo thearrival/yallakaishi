@@ -701,7 +701,7 @@ const countries: { en: string; zh: string; ar: string }[] = [
 
       fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
       })
         .then(function (r) {
@@ -715,18 +715,14 @@ const countries: { en: string; zh: string; ar: string }[] = [
           else done(data);
         })
         .catch(function () {
-          // The Worker may not be deployed yet, or the network failed. Never
-          // lose the brief: say what happened and offer the mail handoff.
+          // Never lose the brief: fall back to email automatically.
           if (status) {
-            status.classList.add('is-error');
-            status.textContent = strings.generic;
+            status.classList.remove('is-error');
+            status.textContent = strings.mailto;
           }
-          if (fallback) {
-            fallback.hidden = false;
-            fallback.href = mailtoFallback(data);
-          }
-        })
-        .finally(restore);
+          window.location.href = mailtoFallback(data);
+          done(data);
+        });
     });
 
     show(1, { initial: true });
