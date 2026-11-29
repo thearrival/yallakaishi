@@ -18,7 +18,8 @@ const { locale } = Astro.props;
  * `PUBLIC_FORM_ENDPOINT` elsewhere to override; a failed POST falls back to a
  * pre-filled mail client rather than dropping the enquiry.
  */
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const endpoint =
+  import.meta.env.PUBLIC_FORM_ENDPOINT ?? 'https://formsubmit.co/ajax/hello@yallakaishi.com';
 const contactEmail = site.email;
 
 const serviceGroups = [
@@ -53,6 +54,7 @@ const countries: { en: string; zh: string; ar: string }[] = [
   { en: 'China', zh: '??', ar: '?????' },
   { en: 'Hong Kong SAR', zh: '????', ar: '???? ????' },
   { en: 'Taiwan', zh: '????', ar: '??????' },
+  { en: 'Macau SAR', zh: '????', ar: '???? ????' },
   { en: 'Singapore', zh: '???', ar: '????????' },
   { en: 'Malaysia', zh: '????', ar: '???????' },
   { en: 'United Kingdom', zh: '??', ar: '??????? ???????' },
@@ -557,8 +559,13 @@ const countries: { en: string; zh: string; ar: string }[] = [
     function payload() {
       var utm = getUtms();
       var turnstileInput = form.querySelector('input[name="cf-turnstile-response"]');
+      var services = selectedServices();
+      var ref = makeRef();
       return {
-        ref: makeRef(),
+        ref: ref,
+        _subject: 'New brief ' + ref + ' - ' + (value('company') || value('name')),
+        _template: 'table',
+        _captcha: 'false',
         locale: form.dataset.locale,
         name: value('name'),
         email: value('email'),
@@ -566,7 +573,8 @@ const countries: { en: string; zh: string; ar: string }[] = [
         phone: value('phone'),
         country: value('country'),
         language: value('language'),
-        services: selectedServices(),
+        services: services,
+        services_selected: services.join(', '),
         message: value('message'),
         consent: true,
         website: value('website'),
@@ -574,6 +582,11 @@ const countries: { en: string; zh: string; ar: string }[] = [
         source: location.href,
         timestamp: new Date().toISOString(),
         utm: utm,
+        utm_source: utm.utm_source || '',
+        utm_medium: utm.utm_medium || '',
+        utm_campaign: utm.utm_campaign || '',
+        utm_content: utm.utm_content || '',
+        utm_term: utm.utm_term || '',
         turnstileToken: turnstileInput ? turnstileInput.value : '',
       };
     }
