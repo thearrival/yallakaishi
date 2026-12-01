@@ -100,7 +100,7 @@ export const uiCore = {
   'common.whatsapp': { en: 'Chat on WhatsApp', zh: 'WhatsApp 在线咨询', ar: 'تواصل عبر واتساب' },
   'common.next': { en: 'Continue', zh: '继续', ar: 'متابعة' },
   'common.prev': { en: 'Back', zh: '上一步', ar: 'رجوع' },
-  'common.submit': { en: 'Submit request', zh: '提交申请', ar: 'إرسال الطلب' },
+  'common.submit': { en: 'Send my brief', zh: '??????', ar: '???? ?????' },
   'common.onThisPage': { en: 'On this page', zh: '本页目录', ar: 'في هذه الصفحة' },
   'common.readTime': { en: 'min read', zh: '分钟阅读', ar: 'دقائق قراءة' },
   'common.allRights': {
@@ -153,9 +153,9 @@ export const uiCore = {
     ar: 'الخدمات المهتم بها',
   },
   'form.agree': {
-    en: 'I agree to be contacted about this enquiry.',
-    zh: '我同意我们就此咨询与我联系。',
-    ar: 'أوافق على التواصل معي بخصوص هذا الاستفسار.',
+    en: 'I agree to be contacted about this enquiry and consent to processing under GDPR/PDPL.',
+    zh: '???????????????GDPR/PDPL????????',
+    ar: '????? ??? ??????? ??? ???? ??? ????????? ?????? ??? ?????? ???????? ??? GDPR/PDPL.',
   },
   'form.agreeError': {
     en: 'Please confirm we may contact you.',
