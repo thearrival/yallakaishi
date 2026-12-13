@@ -3,7 +3,7 @@ import type { Locale } from '../i18n';
 import { pick } from '../i18n';
 import { t } from '../i18n/ui';
 import { site } from '../data/site';
-import { values, founder, founderTwo } from '../data/about';
+import { values } from '../data/about';
 
 import BaseLayout from '../components/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -46,87 +46,8 @@ const { locale, path } = Astro.props;
     sub={t('about.sub', locale)}
   />
 
-  <!-- Founders -->
-  <section class="section section--tint">
-    <div class="container">
-      <div class="founders-grid">
-        <!-- Founder: Ismail Ahmed -->
-        <div class="founder-card" data-reveal>
-          <div class="founder-portrait" aria-hidden="true">
-            <img
-              src="/founders/ismail-ahmed.webp"
-              alt={t('about.founder.ismailAhmed', locale)}
-              width={800}
-              height={772}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="founder-body">
-            <div class="founder-name">
-              <strong>{pick(founder.name, locale)}</strong>
-              <span>{pick(founder.role, locale)}</span>
-            </div>
-            <blockquote class="founder-quote">
-              <Icon name="quote" size={26} />
-              <p>{pick(founder.quote, locale)}</p>
-            </blockquote>
-            <p class="founder-bio">{pick(founder.bio, locale)}</p>
-            <div class="founder-links">
-              <a
-                href="https://linkedin.com/in/ismail-ahmed-yk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t('about.linkedin', locale, { name: pick(founder.name, locale) })}
-              >
-                <Icon name="linkedin" size={18} />
-                <span>{t('about.linkedinLabel', locale)}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Co-founder: Liu Li -->
-        <div class="founder-card" data-reveal>
-          <div class="founder-portrait" aria-hidden="true">
-            <img
-              src="/founders/liu-li.webp"
-              alt={t('about.founder.liuLi', locale)}
-              width={800}
-              height={778}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="founder-body">
-            <div class="founder-name">
-              <strong>{pick(founderTwo.name, locale)}</strong>
-              <span>{pick(founderTwo.role, locale)}</span>
-            </div>
-            <blockquote class="founder-quote">
-              <Icon name="quote" size={26} />
-              <p>{pick(founderTwo.quote, locale)}</p>
-            </blockquote>
-            <p class="founder-bio">{pick(founderTwo.bio, locale)}</p>
-            <div class="founder-links">
-              <a
-                href="https://linkedin.com/in/liu-li-yk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t('about.linkedin', locale, { name: pick(founderTwo.name, locale) })}
-              >
-                <Icon name="linkedin" size={18} />
-                <span>{t('about.linkedinLabel', locale)}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Values -->
-  <section class="section section--tint">
+  <section class="section">
     <div class="container">
       <SectionHead
         eyebrow={t('about.eyebrow', locale)}
