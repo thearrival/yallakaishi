@@ -1385,6 +1385,19 @@
   font-weight: 700;
   font-size: var(--fs-sm);
 }
+.process-step {
+  display: flex;
+  flex-direction: column;
+}
+.step-when {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--w-semi);
+  color: var(--brand-orange);
+  letter-spacing: 0.02em;
+}
 
 .post-card,
 .insight-card {

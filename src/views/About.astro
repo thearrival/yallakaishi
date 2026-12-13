@@ -1,9 +1,10 @@
 ---
 import type { Locale } from '../i18n';
-import { pick } from '../i18n';
+import { localUrl, pick } from '../i18n';
 import { t } from '../i18n/ui';
-import { site } from '../data/site';
+import { routes, site } from '../data/site';
 import { values } from '../data/about';
+import { processSteps } from '../data/process';
 
 import BaseLayout from '../components/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -62,6 +63,32 @@ const { locale, path } = Astro.props;
             </span>
             <h2>{pick(v.title, locale)}</h2>
             <p>{pick(v.body, locale)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="section section--tint">
+    <div class="container">
+      <SectionHead
+        eyebrow={t('about.eyebrow', locale)}
+        title={t('process.title', locale)}
+        sub={t('process.meta.desc', locale)}
+        align="center"
+      >
+        <a class="link-arrow" href={localUrl(locale, routes.process)}>
+          {t('common.more', locale)} <Icon name="arrow" size={16} />
+        </a>
+      </SectionHead>
+      <div class="process-grid">
+        {processSteps.map((s) => (
+          <article class="process-step" data-reveal>
+            <span class="step-num">{s.index}</span>
+            <h3>{pick(s.name, locale)}</h3>
+            <p>{pick(s.summary, locale)}</p>
+            <span class="step-when">{pick(s.when, locale)}</span>
           </article>
         ))}
       </div>
